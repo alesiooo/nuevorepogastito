@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Administración | Gastito</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="header admin-header">
+      <a class="brand" href="/"><span class="brand-mark">G</span><span>Gastito Admin</span></a>
+      <a class="text-button" href="/">Ver tienda</a>
+    </header>
+    <main class="admin-main">
+      <section class="admin-login" id="admin-login">
+        <p class="eyebrow">Acceso privado</p>
+        <h1>Administrar tienda</h1>
+        <form id="login-form">
+          <label>Contraseña de administrador<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="primary-button full" type="submit">Ingresar</button>
+        </form>
+        <p class="admin-message" id="login-message" role="status"></p>
+      </section>
+
+      <section class="admin-dashboard" id="admin-dashboard" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">Gestión de la tienda</p><h1>Panel de administración</h1></div>
+          <button class="text-button" id="logout-button">Cerrar sesión</button>
+        </div>
+        <div class="admin-columns">
+          <section class="admin-panel">
+            <h2 id="product-form-title">Agregar producto</h2>
+            <form id="product-form">
+              <input name="id" type="hidden">
+              <label>Nombre<input name="name" maxlength="120" required></label>
+              <label>Descripción<input name="description" maxlength="255" required></label>
+              <div class="admin-form-row">
+                <label>Precio (ARS)<input name="price" type="number" min="1" step="0.01" required></label>
+                <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
+              </div>
+              <label>Categoría<input name="category" maxlength="60" required></label>
+              <label>Imagen
+                <select name="image" required>
+                  <option value="/assets/auriculares.svg">Auriculares</option>
+                  <option value="/assets/zapatillas.svg">Zapatillas</option>
+                  <option value="/assets/reloj.svg">Reloj</option>
+                  <option value="/assets/mochila.svg">Mochila</option>
+                  <option value="/assets/smartwatch.svg">Smartwatch</option>
+                  <option value="/assets/camara.svg">Cámara</option>
+                </select>
+              </label>
+              <div class="admin-actions">
+                <button class="primary-button" type="submit">Guardar producto</button>
+                <button class="text-button" id="cancel-edit" type="button" hidden>Cancelar edición</button>
+              </div>
+            </form>
+            <p class="admin-message" id="product-message" role="status"></p>
+            <div class="admin-list" id="product-list"></div>
+          </section>
+
+          <section class="admin-panel">
+            <h2>Pedidos recientes</h2>
+            <p class="admin-note">Los estados se actualizan automáticamente al recibir el pago; marcá como enviado o entregado al despachar.</p>
+            <div class="admin-list" id="order-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "gastito-store",
+  "version": "1.0.0",
+  "description": "Tienda online con Node.js, Express y MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mysql2": "^3.12.0",
+    "serverless-http": "^4.0.0"
+  }
+}

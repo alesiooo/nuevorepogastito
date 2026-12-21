@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Estado del pedido | Gastito</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="status-page">
+    <main class="status-card">
+      <a class="brand" href="/"><span class="brand-mark">G</span><span>Gastito</span></a>
+      <p class="eyebrow">Estado de compra</p>
+      <h1 id="status-title">Verificando tu pago...</h1>
+      <p id="status-message" aria-live="polite">Estamos confirmando el estado de tu pedido con Mercado Pago.</p>
+      <p class="order-number" id="order-number"></p>
+      <button class="primary-button" id="refresh-status" type="button">Actualizar estado</button>
+      <a class="status-home" href="/">Volver a la tienda</a>
+    </main>
+    <script src="/order-status.js"></script>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gastito Store - Tecnología, moda y accesorios">
+    <title>Gastito Store</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="announcement" id="announcement">Envíos gratis desde $50.000</div>
+    <div class="demo-banner" id="demo-banner" hidden>
+      Catálogo de demostración: no se aceptan pagos ni pedidos reales.
+    </div>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Gastito Store inicio">
+        <span class="brand-mark">G</span>
+        <span>Gastito</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <button class="nav-link active" data-section="shop">Tienda</button>
+        <button class="nav-link" data-section="cart">Carrito <span class="cart-count">0</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Nueva temporada</p>
+          <h1>Lo que buscas,<br><em>a tu estilo.</em></h1>
+          <p>Productos seleccionados para acompañar tu día, con buena calidad y precio justo.</p>
+          <button class="primary-button" id="shop-now">Ver productos</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-circle"></div>
+          <img src="/assets/zapatillas.svg" alt="">
+        </div>
+      </section>
+
+      <section class="catalog-section" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selección especial</p>
+            <h2>Productos destacados</h2>
+          </div>
+        </div>
+        <div class="catalog-toolbar">
+          <label class="search-box">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="product-search" type="search" placeholder="Buscar productos..." aria-label="Buscar productos" autocomplete="off">
+          </label>
+          <div class="catalog-filters">
+            <label class="visually-hidden" for="category-filter">Filtrar por categoría</label>
+            <select id="category-filter">
+              <option value="Todos">Todas las categorías</option>
+            </select>
+            <label class="visually-hidden" for="sort-products">Ordenar productos</label>
+            <select id="sort-products">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="name">Nombre: A a Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="catalog-meta">
+          <p id="results-count" aria-live="polite"></p>
+          <button class="text-button" id="clear-filters" type="button" hidden>Limpiar filtros</button>
+        </div>
+        <div class="products-grid" id="products-grid" aria-busy="true"></div>
+      </section>
+
+      <section class="cart-section" id="cart" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Tu pedido</p>
+            <h2>Carrito de compras</h2>
+          </div>
+          <button class="text-button" id="continue-shopping">Seguir comprando</button>
+        </div>
+        <div class="cart-layout">
+          <div id="cart-items" class="cart-items"></div>
+          <aside class="cart-summary">
+            <h3>Resumen</h3>
+            <div class="summary-row"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+            <div class="summary-row"><span>Envío</span><strong id="shipping">A calcular</strong></div>
+            <div class="summary-total"><span>Total</span><strong id="total">$0</strong></div>
+            <button class="primary-button full" id="checkout-button">Finalizar compra</button>
+            <p class="checkout-help" id="checkout-help" aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="checkout-dialog">
+      <form id="checkout-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Último paso</p>
+            <h2>Datos de envío</h2>
+          </div>
+          <button type="button" class="close-button" id="close-dialog" aria-label="Cerrar">×</button>
+        </div>
+        <label>Nombre completo<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Teléfono<input name="phone" type="tel" required autocomplete="tel"></label>
+        <label>Dirección<input name="address" required autocomplete="street-address"></label>
+        <label>Ciudad<input name="city" required autocomplete="address-level2"></label>
+        <label>Código postal<input name="postalCode" required autocomplete="postal-code"></label>
+        <label class="policy-consent">
+          <input name="acceptedPolicies" type="checkbox" required>
+          <span>Acepto las <a href="/politicas.html" target="_blank" rel="noopener">políticas de compra</a> y el tratamiento de mis datos para procesar este pedido.</span>
+        </label>
+        <div class="checkout-total"><span>Total a pagar</span><strong id="checkout-total">$0</strong></div>
+        <button class="primary-button full" type="submit">Continuar a Mercado Pago</button>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <a class="brand" href="#"><span class="brand-mark">G</span><span>Gastito</span></a>
+      <a href="/admin.html">Administrar tienda</a>
+      <a href="/politicas.html">Políticas de compra</a>
+      <a id="store-contact" href="mailto:">Contacto</a>
+      <span>Pagos procesados de forma segura por Mercado Pago.</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
